@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ image.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ image.title }}</h1>
+<img src="{{ image.image.url }}" alt="{{ image.title }}" class="detail-image">
+<p>Tags: {{ image.tags }}</p>
+
+<h2>Comments</h2>
+{% for comment in image.comments.all %}
+    <div class="comment">
+        <p>{{ comment.text }}</p>
+        <small>{{ comment.created_at }}</small>
+    </div>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+
+{% include 'gallery/comment_form.html' %}
+
+<h2>Recently Viewed</h2>
+<div class="recently-viewed">
+    {% for recent in recently_viewed %}
+        <a href="{% url 'gallery:detail' recent.id %}">
+            <img src="{{ recent.image.url }}" alt="{{ recent.title }}" class="thumbnail">
+        </a>
+    {% endfor %}
+</div>
+{% endblock %}
